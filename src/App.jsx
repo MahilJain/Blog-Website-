@@ -1,6 +1,5 @@
-import React, { useState, useEffect } from 'react'
+import { useState, useEffect } from 'react'
 import { useDispatch } from 'react-redux'
-import './App.css'
 import authService from './appwrite/auth'
 import { login, logout } from './store/authSlice'
 import { Footer, Header } from './components'
@@ -24,8 +23,8 @@ function App() {
   }, [dispatch])
 
   return !loading ? (
-    <div className="min-h-screen bg-slate-950 text-slate-100">
-      <div className="min-h-screen flex flex-col">
+    <div className="app-shell">
+      <div className="app-layout">
         <Header />
         <main className="flex-1">
           <Outlet />

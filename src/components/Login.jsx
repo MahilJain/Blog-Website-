@@ -9,7 +9,7 @@ import {useForm} from "react-hook-form"
 function Login() {
     const navigate = useNavigate()
     const dispatch = useDispatch()
-    const {register, handleSubmit} = useForm()
+    const {register, handleSubmit, formState: {errors, isSubmitting}} = useForm()
     const [error, setError] = useState("")
 
     const login = async(data) => {
@@ -48,33 +48,40 @@ function Login() {
                         Sign Up
                     </Link>
         </p>
-        {error && <p className="text-red-600 mt-8 text-center">{error}</p>}
+        {error && <p className="form-submit-error" role="alert">{error}</p>}
         <form onSubmit={handleSubmit(login)} className='mt-8'>
             <div className='space-y-5'>
                 <Input
                 label="Email: "
                 placeholder="Enter your email"
                 type="email"
+                autoComplete="email"
+                aria-invalid={Boolean(errors.email)}
+                aria-describedby={errors.email ? "login-email-error" : undefined}
                 {...register("email", {
-                    required: true,
-                    validate: {
-                        matchPatern: (value) => /^\w+([.-]?\w+)*@\w+([.-]?\w+)*(\.\w{2,3})+$/.test(value) ||
-                        "Email address must be a valid address",
-                    }
+                    required: "Enter your email address.",
+                    validate: (value) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value) ||
+                        "Enter a valid email address.",
                 })}
                 />
+                {errors.email && <p id="login-email-error" className="form-field-error" role="alert">{errors.email.message}</p>}
                 <Input
                 label="Password: "
                 type="password"
                 placeholder="Enter your password"
+                autoComplete="current-password"
+                aria-invalid={Boolean(errors.password)}
+                aria-describedby={errors.password ? "login-password-error" : undefined}
                 {...register("password", {
-                    required: true,
+                    required: "Enter your password.",
                 })}
                 />
+                {errors.password && <p id="login-password-error" className="form-field-error" role="alert">{errors.password.message}</p>}
                 <Button
                 type="submit"
                 className="w-full"
-                >Sign in</Button>
+                disabled={isSubmitting}
+                >{isSubmitting ? "Signing in..." : "Sign in"}</Button>
             </div>
         </form>
         </div>

@@ -1,51 +1,49 @@
-import React from 'react'
-import { Container, Logo, LogoutBtn } from '../index'
+import { useEffect, useState } from 'react'
+import { ArrowUpRight, Moon, Sun } from 'lucide-react'
+import { Logo, LogoutBtn } from '../index'
 import { Link } from 'react-router-dom'
 import { useSelector } from 'react-redux'
-import { useNavigate } from 'react-router-dom'
 
 function Header() {
     const authStatus = useSelector((state) => state.auth.status)
-    const navigate = useNavigate()
+    const [theme, setTheme] = useState(() => localStorage.getItem('blog-theme') || 'light')
 
-    const navItems = [
-        { name: 'Home', slug: '/', active: true },
-        { name: 'Login', slug: '/login', active: !authStatus },
-        { name: 'Signup', slug: '/signup', active: !authStatus },
-        { name: 'All Posts', slug: '/all-posts', active: authStatus },
-        { name: 'Add Post', slug: '/add-post', active: authStatus },
-    ]
+    useEffect(() => {
+        document.documentElement.dataset.theme = theme
+        localStorage.setItem('blog-theme', theme)
+    }, [theme])
 
     return (
-        <header className="sticky top-0 z-40 border-b border-slate-800 bg-slate-950/90 backdrop-blur">
-            <Container>
-                <nav className="flex items-center gap-4 py-3">
-                    <div className="mr-2">
-                        <Link to="/">
-                            <Logo width="70px" />
-                        </Link>
-                    </div>
-                    <ul className="ml-auto flex flex-wrap items-center gap-2">
-                        {navItems.map((item) =>
-                            item.active ? (
-                                <li key={item.name}>
-                                    <button
-                                        onClick={() => navigate(item.slug)}
-                                        className="rounded-full px-4 py-2 text-sm font-medium text-slate-200 transition-colors duration-200 hover:bg-slate-800 hover:text-white"
-                                    >
-                                        {item.name}
-                                    </button>
-                                </li>
-                            ) : null
-                        )}
-                        {authStatus && (
-                            <li>
-                                <LogoutBtn />
-                            </li>
-                        )}
-                    </ul>
-                </nav>
-            </Container>
+        <header className="site-header">
+            <nav className="site-nav" aria-label="Main navigation">
+                <Link to="/" className="brand-link" aria-label="BlogNest home">
+                    <Logo width="132px" />
+                </Link>
+                <div className="nav-links">
+                    <a href="/#articles">Articles</a>
+                    <a href="/#about">About</a>
+                    <a href="/#newsletter">Newsletter</a>
+                </div>
+                <div className="nav-actions">
+                    {authStatus ? (
+                        <>
+                            <Link className="write-link" to="/add-post">Write <ArrowUpRight size={14} /></Link>
+                            <LogoutBtn />
+                        </>
+                    ) : (
+                        <Link className="sign-in-link" to="/login">Sign in</Link>
+                    )}
+                    <button
+                        type="button"
+                        className="theme-toggle"
+                        onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}
+                        aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
+                        title={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
+                    >
+                        {theme === 'light' ? <Moon size={18} /> : <Sun size={18} />}
+                    </button>
+                </div>
+            </nav>
         </header>
     )
 }

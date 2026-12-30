@@ -10,7 +10,7 @@ function Signup() {
     const navigate = useNavigate();
     const [error, setError] = useState("");
     const dispatch = useDispatch();
-    const { register, handleSubmit } = useForm();
+    const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm();
 
     const create = async (data) => {
         setError("")
@@ -47,40 +47,51 @@ function Signup() {
                         Sign In
                     </Link>
                 </p>
-                {error && <p className="text-red-600 mt-8 text-center">{error}</p>}
+                {error && <p className="form-submit-error" role="alert">{error}</p>}
 
                 <form onSubmit={handleSubmit(create)}>
                     <div className="space-y-5">
                         <Input
                             label="Full Name: "
                             placeholder="Enter your full name"
+                            autoComplete="name"
+                            aria-invalid={Boolean(errors.name)}
+                            aria-describedby={errors.name ? "signup-name-error" : undefined}
                             {...register("name", {
-                                required: true,
+                                required: "Enter your name.",
                             })}
                         />
+                        {errors.name && <p id="signup-name-error" className="form-field-error" role="alert">{errors.name.message}</p>}
 
                         <Input
                             label="Email: "
                             placeholder="Enter your email"
                             type="email"
+                            autoComplete="email"
+                            aria-invalid={Boolean(errors.email)}
+                            aria-describedby={errors.email ? "signup-email-error" : undefined}
                             {...register("email", {
-                                required: true,
-                                validate: {
-                                    matchPatern: (value) => /^\w+([.-]?\w+)*@\w+([.-]?\w+)*(\.\w{2,3})+$/.test(value) ||
-                                        "Email address must be a valid address",
-                                }
+                                required: "Enter your email address.",
+                                validate: (value) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value) ||
+                                    "Enter a valid email address.",
                             })}
                         />
+                        {errors.email && <p id="signup-email-error" className="form-field-error" role="alert">{errors.email.message}</p>}
                         <Input
                             label="Password: "
                             type="password"
                             placeholder="Enter your password"
+                            autoComplete="new-password"
+                            aria-invalid={Boolean(errors.password)}
+                            aria-describedby={errors.password ? "signup-password-error" : undefined}
                             {...register("password", {
-                                required: true,
+                                required: "Choose a password.",
+                                minLength: { value: 8, message: "Use at least 8 characters." },
                             })}
                         />
-                        <Button type="submit" className="w-full">
-                            Create Account
+                        {errors.password && <p id="signup-password-error" className="form-field-error" role="alert">{errors.password.message}</p>}
+                        <Button type="submit" className="w-full" disabled={isSubmitting}>
+                            {isSubmitting ? "Creating account..." : "Create Account"}
                         </Button>
                     </div>
 
