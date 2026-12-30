@@ -4,6 +4,7 @@ import { Button, Input, Select, RTE } from '../index';
 import appwriteService from "../../appwrite/config";
 import { useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
+import ImageWithFallback from "../ImageWithFallback";
 
 function PostForm({ post }) {
     const { register, handleSubmit, watch, setValue, control, getValues, formState: { errors, isSubmitting } } = useForm({
@@ -145,7 +146,7 @@ function PostForm({ post }) {
                 {errors.image && <p className="-mt-3 mb-4 text-sm text-red-400">{errors.image.message}</p>}
                 {post && post.featuredimage && (
                     <div className="w-full mb-4">
-                        <img
+                        <ImageWithFallback
                             src={appwriteService.getFilePreview(post.featuredimage)}
                             alt={post.title}
                             className="rounded-lg"
