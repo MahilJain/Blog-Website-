@@ -51,25 +51,25 @@ function AllPosts() {
             <Container>
                 <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                     <div>
-                        <h1 className="text-3xl font-bold text-white">All Posts</h1>
-                        <p className="text-slate-300">Manage and review your published content.</p>
+                        <h1 className="manage-page-title">All Posts</h1>
+                        <p className="manage-page-description">Manage and review your published content.</p>
                     </div>
                     <input
                         type="search"
                         value={search}
                         onChange={(e) => setSearch(e.target.value)}
                         placeholder="Search your posts"
-                        className="w-full max-w-sm rounded-lg border border-slate-700 bg-slate-900 px-4 py-2 text-slate-100 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none"
+                        className="manage-search"
                     />
                 </div>
 
                 {loading ? (
-                    <div className="rounded-xl border border-slate-800 bg-slate-900/50 p-6 text-center text-slate-300">
+                    <div className="manage-status" role="status">
                         Loading posts...
                     </div>
                 ) : filteredPosts.length === 0 ? (
-                    <div className="rounded-xl border border-slate-800 bg-slate-900/50 p-10 text-center text-slate-300">
-                        <h2 className="text-2xl font-semibold text-white">No matching posts</h2>
+                    <div className="manage-status">
+                        <h2>No matching posts</h2>
                         <p className="mt-2">Adjust your search or publish a new post to get started.</p>
                     </div>
                 ) : (
